@@ -1,10 +1,35 @@
 # Vesper Skill Library
 
-Categorized skill catalog for [Vesper](https://github.com/ftjvts89t4-sys/dsh-vesper). Every category is a `.tar.xz` (or split parts) containing the `SKILL.md` files of that category.
+Categorized skill library for [Vesper](https://github.com/ftjvts89t4-sys/dsh-vesper).
 
-> Source: local AboutSecurity skill library — 1,240 SKILL.md across 33 categories, plus general & redteam skill bundles.
+## 1) Full skill library (`full/`) — everything, xz compressed & chunked
 
-## AboutSecurity skill categories
+| bundle | size (xz) | parts | first part |
+|---|---|---|---|
+| aboutsecurity-skills | 21.91 MB | 36 | [aboutsecurity-skills.tar.xz.part001](https://github.com/ftjvts89t4-sys/dsh-vesper-skills/raw/main/full/aboutsecurity-skills.tar.xz.part001) |
+| aboutsecurity-reference | 7.77 MB | 13 | [aboutsecurity-reference.tar.xz.part001](https://github.com/ftjvts89t4-sys/dsh-vesper-skills/raw/main/full/aboutsecurity-reference.tar.xz.part001) |
+| general-skills-full | 0.06 MB | 1 | [general-skills-full.tar.xz](https://github.com/ftjvts89t4-sys/dsh-vesper-skills/raw/main/full/general-skills-full.tar.xz) |
+| redteam-skills-full | 0.07 MB | 1 | [redteam-skills-full.tar.xz](https://github.com/ftjvts89t4-sys/dsh-vesper-skills/raw/main/full/redteam-skills-full.tar.xz) |
+
+**Concatenate & extract** (e.g. `aboutsecurity-skills`):
+
+```bash
+cd /tmp
+for i in $(seq -w 1 36); do
+  curl -L -O https://github.com/ftjvts89t4-sys/dsh-vesper-skills/raw/main/full/aboutsecurity-skills.tar.xz.part$i; done
+cat aboutsecurity-skills.tar.xz.part* > aboutsecurity-skills.tar.xz
+tar -xJf aboutsecurity-skills.tar.xz -C ~/.dsh/vesper-skills/aboutsecurity/
+# -> creates ~/.dsh/vesper-skills/aboutsecurity/skills/
+```
+
+| bundle | extract to |
+|---|---|
+| aboutsecurity-skills | `~/.dsh/vesper-skills/aboutsecurity/` (creates `skills/`) |
+| aboutsecurity-reference | `~/.dsh/vesper-skills/aboutsecurity/` (creates `reference/`) |
+| general-skills-full | `~/.dsh/` (creates `skills/`) |
+| redteam-skills-full | `~/.dsh/redteam/` (creates `skills/`) |
+
+## 2) SKILL.md catalog (`aboutsecurity/`) — lightweight per-category
 
 | category | SKILL.md | total files | archive | parts |
 |---|---|---|---|---|
@@ -42,28 +67,15 @@ Categorized skill catalog for [Vesper](https://github.com/ftjvts89t4-sys/dsh-ves
 | web-attack-deep | 7 | 22 | 9 KB | [web-attack-deep.tar.xz](https://github.com/ftjvts89t4-sys/dsh-vesper-skills/raw/main/aboutsecurity/web-attack-deep.tar.xz) |
 | web-auto-extra | 8 | 12 | 5 KB | [web-auto-extra.tar.xz](https://github.com/ftjvts89t4-sys/dsh-vesper-skills/raw/main/aboutsecurity/web-auto-extra.tar.xz) |
 
-## Other bundles
+| bundle | files | archive |
+|---|---|---|
+| general-skills | 60 | [general-skills.tar.xz](https://github.com/ftjvts89t4-sys/dsh-vesper-skills/raw/main/general-skills.tar.xz) |
+| redteam-skills | 40 | [redteam-skills.tar.xz](https://github.com/ftjvts89t4-sys/dsh-vesper-skills/raw/main/redteam-skills.tar.xz) |
 
-| bundle | files | archive | download |
-|---|---|---|---|
-| general-skills | 60 | 59 KB | [general-skills.tar.xz](https://github.com/ftjvts89t4-sys/dsh-vesper-skills/raw/main/general-skills.tar.xz) |
-| redteam-skills | 40 | 68 KB | [redteam-skills.tar.xz](https://github.com/ftjvts89t4-sys/dsh-vesper-skills/raw/main/redteam-skills.tar.xz) |
-
-## Install locally
-
-```bash
-# single-part category
-curl -L -o /tmp/cat.tar.xz https://github.com/ftjvts89t4-sys/dsh-vesper-skills/raw/main/aboutsecurity/<category>.tar.xz
-tar -xJf /tmp/cat.tar.xz -C ~/.dsh/vesper-skills/aboutsecurity/skills/
-
-# split category (e.g. anthropic has .part01..part10)
-cd /tmp && for p in $(seq -w 1 10); do 
-  curl -L -O https://github.com/ftjvts89t4-sys/dsh-vesper-skills/raw/main/aboutsecurity/anthropic.tar.xz.part$p; done
-cat anthropic.tar.xz.part* > anthropic.tar.xz
-tar -xJf anthropic.tar.xz -C ~/.dsh/vesper-skills/aboutsecurity/skills/
-```
+Install: `curl -L -o cat.tar.xz https://github.com/ftjvts89t4-sys/dsh-vesper-skills/raw/main/aboutsecurity/<category>.tar.xz && tar -xJf cat.tar.xz -C ~/.dsh/vesper-skills/aboutsecurity/skills/`
 
 ## Notes
 
-- Only `SKILL.md` files are packed here (the skill definitions). The full local library also holds support files, dictionaries and payload references (~90 MB) — ask to upload separately if needed.
-- Archives are `.tar.xz`; Linux/macOS `tar -xJf` handles xz natively.
+- `.tar.xz` handled natively by Linux/macOS `tar -xJf`.
+- `aboutsecurity-repo` is a duplicate of `reference` and is not uploaded. `pentest-skills-v3` is a partially overlapping bundle (~40% files shared) kept locally.
+- Full library source: AboutSecurity 33 categories (1,240 SKILL.md) + reference (Dic/Payload/Vuln/Doc), general skills (20), redteam skills.

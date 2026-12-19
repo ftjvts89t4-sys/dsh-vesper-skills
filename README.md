@@ -79,3 +79,7 @@ Install: `curl -L -o cat.tar.xz https://github.com/ftjvts89t4-sys/dsh-vesper-ski
 - `.tar.xz` handled natively by Linux/macOS `tar -xJf`.
 - `aboutsecurity-repo` is a duplicate of `reference` and is not uploaded. `pentest-skills-v3` is a partially overlapping bundle (~40% files shared) kept locally.
 - Full library source: AboutSecurity 33 categories (1,240 SKILL.md) + reference (Dic/Payload/Vuln/Doc), general skills (20), redteam skills.
+
+## Feedback
+
+Issues or email: **linmo267@proton.me**
